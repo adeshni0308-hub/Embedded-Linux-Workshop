@@ -1,0 +1,18 @@
+**Created Groups:**
+deshni@deshni-virtualbox:~$ getent group | grep -E '^(developers|testers|devops|support|hr|finance|sales|marketing|designers|analysts):'
+deshni@deshni-virtualbox:~$ for group in developers testers devops support hr finance sales marketing designers analysts
+do
+    sudo groupadd "$group"
+    echo "Created group: $group"
+done
+[sudo] password for deshni:
+Created group: developers
+Created group: testers
+Created group: devops
+Created group: support
+Created group: hr
+Created group: finance
+Created group: sales
+Created group: marketing
+Created group: designers
+Created group: analysts

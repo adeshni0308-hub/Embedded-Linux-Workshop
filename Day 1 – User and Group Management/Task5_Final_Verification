@@ -1,0 +1,33 @@
+**Final Verification:**
+deshni@deshni-virtualbox:~$ getent passwd | grep -Ec '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:'
+100
+deshni@deshni-virtualbox:~$ id dev01
+id test01
+id ops01
+id sup01
+id hr01
+id fin01
+id sales01
+id mkt01
+id des01
+id ana01
+uid=1001(dev01) gid=1001(developers) groups=1001(developers)
+uid=1011(test01) gid=1002(testers) groups=1002(testers)
+uid=1021(ops01) gid=1003(devops) groups=1003(devops)
+uid=1031(sup01) gid=1004(support) groups=1004(support)
+uid=1041(hr01) gid=1005(hr) groups=1005(hr)
+uid=1051(fin01) gid=1006(finance) groups=1006(finance)
+uid=1061(sales01) gid=1007(sales) groups=1007(sales)
+uid=1071(mkt01) gid=1008(marketing) groups=1008(marketing)
+uid=1081(des01) gid=1009(designers) groups=1009(designers)
+uid=1091(ana01) gid=1010(analysts) groups=1010(analysts)
+deshni@deshni-virtualbox:~$ sudo chage -l dev01
+Last password change                                    : password must be changed
+Password expires                                        : password must be changed
+Password inactive                                       : password must be changed
+Account expires                                         : never
+Minimum number of days between password change          : 0
+Maximum number of days between password change          : 99999
+Number of days of warning before password expires       : 7
+deshni@deshni-virtualbox:~$ sudo ls -l /root/user_credentials.txt
+-rw------- 1 root root 3120 Dec 20 18:35 /root/user_credentials.txt

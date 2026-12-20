@@ -1,0 +1,213 @@
+deshni@deshni-virtualbox:~$ systemctl status cups.service cron.service atd.service --no-pager
+● cups.service - CUPS Scheduler
+     Loaded: loaded (/lib/systemd/system/cups.service; disabled; vendor preset: enabled)
+     Active: active (running) since Sun 2026-12-20 17:07:41 IST; 1h 50min ago
+TriggeredBy: ● cups.socket
+       Docs: man:cupsd(8)
+   Main PID: 1167 (cupsd)
+     Status: "Scheduler is running..."
+      Tasks: 1 (limit: 4559)
+     Memory: 4.9M
+        CPU: 52ms
+     CGroup: /system.slice/cups.service
+             └─1167 /usr/sbin/cupsd -l
+
+Dec 20 17:07:41 deshni-virtualbox systemd[1]: Starting CUPS Scheduler...
+Dec 20 17:07:41 deshni-virtualbox systemd[1]: Started CUPS Scheduler.
+
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/lib/systemd/system/cron.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2026-12-20 17:07:42 IST; 1h 50min ago
+       Docs: man:cron(8)
+   Main PID: 1283 (cron)
+      Tasks: 1 (limit: 4559)
+     Memory: 528.0K
+        CPU: 256ms
+     CGroup: /system.slice/cron.service
+             └─1283 /usr/sbin/cron -f -P
+
+Dec 20 18:30:01 deshni-virtualbox CRON[61642]: pam_unix(cron:session): session closed for user root
+Dec 20 18:35:01 deshni-virtualbox CRON[65571]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec 20 18:35:01 deshni-virtualbox CRON[65572]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 20 18:35:01 deshni-virtualbox CRON[65571]: pam_unix(cron:session): session closed for user root
+Dec 20 18:45:01 deshni-virtualbox CRON[72099]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec 20 18:45:01 deshni-virtualbox CRON[72100]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 20 18:45:01 deshni-virtualbox CRON[72099]: pam_unix(cron:session): session closed for user root
+Dec 20 18:55:01 deshni-virtualbox CRON[76478]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec 20 18:55:01 deshni-virtualbox CRON[76479]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 20 18:55:01 deshni-virtualbox CRON[76478]: pam_unix(cron:session): session closed for user root
+
+● atd.service - Deferred execution scheduler
+     Loaded: loaded (/lib/systemd/system/atd.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2026-12-20 17:07:42 IST; 1h 50min ago
+       Docs: man:atd(8)
+    Process: 1282 ExecStartPre=find /var/spool/cron/atjobs -type f -name =* -not -newercc /run/systemd -delete (code=exited, status=0/SUCCESS)
+   Main PID: 1303 (atd)
+      Tasks: 1 (limit: 4559)
+     Memory: 292.0K
+        CPU: 5ms
+     CGroup: /system.slice/atd.service
+             └─1303 /usr/sbin/atd -f
+
+Dec 20 17:07:42 deshni-virtualbox systemd[1]: Starting Deferred execution scheduler...
+Dec 20 17:07:42 deshni-virtualbox systemd[1]: Started Deferred execution scheduler.
+deshni@deshni-virtualbox:~$ sudo ss -tulnp
+[sudo] password for deshni:
+Netid    State     Recv-Q     Send-Q          Local Address:Port          Peer Address:Port    Process                                                      
+udp      UNCONN    0          0                     0.0.0.0:49017              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=242))                    
+udp      UNCONN    0          0               192.168.123.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=5))                            
+udp      UNCONN    0          0                    10.0.3.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=6))                            
+udp      UNCONN    0          0               127.0.0.53%lo:53                 0.0.0.0:*        users:(("systemd-resolve",pid=569,fd=13))                    
+udp      UNCONN    0          0              0.0.0.0%virbr0:67                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=3))                            
+udp      UNCONN    0          0              0.0.0.0%lxcbr0:67                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=4))                            
+udp      UNCONN    0          0                     0.0.0.0:55443              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=151))                    
+udp      UNCONN    0          0                   127.0.0.1:161                0.0.0.0:*        users:(("snmpd",pid=1171,fd=6))                              
+udp      UNCONN    0          0                     0.0.0.0:39256              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=172))                    
+udp      UNCONN    0          0                     0.0.0.0:41305              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=229))                    
+udp      UNCONN    0          0                     0.0.0.0:4500               0.0.0.0:*        users:(("charon",pid=1274,fd=13))                            
+udp      UNCONN    0          0                     0.0.0.0:500                0.0.0.0:*        users:(("charon",pid=1274,fd=12))                            
+udp      UNCONN    0          0                     0.0.0.0:517                0.0.0.0:*        users:(("xinetd",pid=1539,fd=6))                            
+udp      UNCONN    0          0                     0.0.0.0:518                0.0.0.0:*        users:(("xinetd",pid=1539,fd=5))                            
+udp      UNCONN    0          0                     0.0.0.0:21119              0.0.0.0:*        users:(("rustdesk",pid=48917,fd=21))                        
+udp      UNCONN    0          0                     0.0.0.0:39603              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=176))                    
+udp      UNCONN    0          0                     0.0.0.0:60152              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=121))                    
+udp      UNCONN    0          0                     0.0.0.0:33593              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=238))                    
+udp      UNCONN    0          0                     0.0.0.0:58257              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=114))                    
+udp      UNCONN    0          0                     0.0.0.0:45994              0.0.0.0:*        users:(("rustdesk",pid=48917,fd=24))                        
+udp      UNCONN    0          0                     0.0.0.0:50186              0.0.0.0:*        users:(("inspircd",pid=1243,fd=5))                          
+udp      UNCONN    0          0                     0.0.0.0:44102              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=187))                    
+udp      UNCONN    0          0                     0.0.0.0:5353               0.0.0.0:*        users:(("avahi-daemon",pid=822,fd=12))                      
+udp      UNCONN    0          0                     0.0.0.0:48854              0.0.0.0:*        users:(("avahi-daemon",pid=822,fd=14))                      
+udp      UNCONN    0          0                           *:57150                    *:*        users:(("firefox-bin",pid=56883,fd=115))                    
+udp      UNCONN    0          0                       [::1]:161                   [::]:*        users:(("snmpd",pid=1171,fd=7))                              
+udp      UNCONN    0          0                           *:4500                     *:*        users:(("charon",pid=1274,fd=11))                            
+udp      UNCONN    0          0                           *:500                      *:*        users:(("charon",pid=1274,fd=10))                            
+udp      UNCONN    0          0                           *:45690                    *:*        users:(("firefox-bin",pid=56883,fd=173))                    
+udp      UNCONN    0          0                           *:49979                    *:*        users:(("firefox-bin",pid=56883,fd=107))                    
+udp      UNCONN    0          0                           *:43853                    *:*        users:(("firefox-bin",pid=56883,fd=225))                    
+udp      UNCONN    0          0                           *:52086                    *:*        users:(("firefox-bin",pid=56883,fd=190))                    
+udp      UNCONN    0          0                           *:52453                    *:*        users:(("firefox-bin",pid=56883,fd=182))                    
+udp      UNCONN    0          0                        [::]:5353                  [::]:*        users:(("avahi-daemon",pid=822,fd=13))                      
+udp      UNCONN    0          0                        [::]:40476                 [::]:*        users:(("avahi-daemon",pid=822,fd=15))                      
+udp      UNCONN    0          0                           *:42609                    *:*        users:(("firefox-bin",pid=56883,fd=240))                    
+udp      UNCONN    0          0                           *:1716                     *:*        users:(("kdeconnectd",pid=3287,fd=16))                      
+tcp      LISTEN    0          4096                  0.0.0.0:2120               0.0.0.0:*        users:(("owftpd",pid=843,fd=9))                              
+tcp      LISTEN    0          32                   10.0.3.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=7))                            
+tcp      LISTEN    0          4096            127.0.0.53%lo:53                 0.0.0.0:*        users:(("systemd-resolve",pid=569,fd=14))                    
+tcp      LISTEN    0          32              192.168.123.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=6))                            
+tcp      LISTEN    0          128                 127.0.0.1:631                0.0.0.0:*        users:(("cupsd",pid=1167,fd=7))                              
+tcp      LISTEN    0          128                 127.0.0.1:6667               0.0.0.0:*        users:(("inspircd",pid=1243,fd=4))                          
+tcp      LISTEN    0          4096                        *:4304                     *:*        users:(("owserver",pid=844,fd=3),("systemd",pid=1,fd=71))    
+tcp      LISTEN    0          128                     [::1]:631                   [::]:*        users:(("cupsd",pid=1167,fd=6))                              
+tcp      LISTEN    0          2                           *:3389                     *:*        users:(("xrdp",pid=1189,fd=11))                              
+tcp      LISTEN    0          2                       [::1]:3350                  [::]:*        users:(("xrdp-sesman",pid=1175,fd=7))                        
+tcp      LISTEN    0          50                          *:1716                     *:*        users:(("kdeconnectd",pid=3287,fd=17))                      
+tcp      LISTEN    0          100                         *:55132                    *:*        users:(("SoapySDRServer",pid=1172,fd=3))                    
+deshni@deshni-virtualbox:~$ systemctl is-enabled cups.service cron.service atd.service
+disabled
+enabled
+enabled
+deshni@deshni-virtualbox:~$ systemctl is-active cups.service cron.service atd.service
+active
+active
+active
+deshni@deshni-virtualbox:~$ systemctl --failed
+  UNIT             LOAD   ACTIVE SUB    DESCRIPTION            
+● swupdate.service loaded failed failed SWUpdate daemon        
+● swupdate.socket  loaded failed failed SWUpdate socket listener
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+2 loaded units listed.
+deshni@deshni-virtualbox:~$ systemctl list-units --type=service --state=running
+  UNIT                          LOAD   ACTIVE SUB     DESCRIPTION                                                    
+  accounts-daemon.service       loaded active running Accounts Service
+  acpid.service                 loaded active running ACPI event daemon
+  atd.service                   loaded active running Deferred execution scheduler
+  atop.service                  loaded active running Atop advanced performance monitor
+  atopacct.service              loaded active running Atop process accounting daemon
+  auditd.service                loaded active running Security Auditing Service
+  avahi-daemon.service          loaded active running Avahi mDNS/DNS-SD Stack
+  cron.service                  loaded active running Regular background program processing daemon
+  cups-browsed.service          loaded active running Make remote CUPS printers available locally
+  cups.service                  loaded active running CUPS Scheduler
+  dbus.service                  loaded active running D-Bus System Message Bus
+  firewalld.service             loaded active running firewalld - dynamic firewall daemon
+  fwupd.service                 loaded active running Firmware update daemon
+  haveged.service               loaded active running Entropy Daemon based on the HAVEGE algorithm
+  incron.service                loaded active running file system events scheduler
+  inspircd.service              loaded active running InspIRCd - Internet Relay Chat Daemon
+  irqbalance.service            loaded active running irqbalance daemon
+  kerneloops.service            loaded active running Tool to automatically collect and submit kernel crash signatures
+  libvirtd.service              loaded active running Virtualization daemon
+  lldpd.service                 loaded active running LLDP daemon
+  lxc-monitord.service          loaded active running LXC Container Monitoring Daemon
+  lxcfs.service                 loaded active running FUSE filesystem for LXC
+  ModemManager.service          loaded active running Modem Manager
+  networkd-dispatcher.service   loaded active running Dispatcher daemon for systemd-networkd
+  NetworkManager.service        loaded active running Network Manager
+  nfs-blkmap.service            loaded active running pNFS block layout mapping daemon
+  osspd.service                 loaded active running OSS Proxy Daemon
+  owfs.service                  loaded active running 1-wire filesystem FUSE mount
+  owftpd.service                loaded active running Anonymous FTP server for 1-wire access
+  owserver.service              loaded active running Backend server for 1-wire control
+  polkit.service                loaded active running Authorization Manager
+  power-profiles-daemon.service loaded active running Power Profiles daemon
+  preload.service               loaded active running LSB: Adaptive readahead daemon
+  rsyslog.service               loaded active running System Logging Service
+  rtkit-daemon.service          loaded active running RealtimeKit Scheduling Policy Service
+  rustdesk.service              loaded active running RustDesk
+  sddm.service                  loaded active running Simple Desktop Display Manager
+  snmpd.service                 loaded active running Simple Network Management Protocol (SNMP) Daemon.
+  soapyremote-server.service    loaded active running SoapyRemote server
+  strongswan-starter.service    loaded active running strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf
+  swupdate-progress.service     loaded active running swupdate progress service
+  systemd-journald.service      loaded active running Journal Service
+  systemd-logind.service        loaded active running User Login Management
+  systemd-machined.service      loaded active running Virtual Machine and Container Registration Service
+  systemd-resolved.service      loaded active running Network Name Resolution
+  systemd-timesyncd.service     loaded active running Network Time Synchronization
+  systemd-udevd.service         loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service               loaded active running Disk Manager
+  uml-utilities.service         loaded active running LSB: start and stop UML networking services
+  unattended-upgrades.service   loaded active running Unattended Upgrades Shutdown
+  upower.service                loaded active running Daemon for power management
+deshni@deshni-virtualbox:~$ sudo ss -tulnp
+Netid    State     Recv-Q     Send-Q          Local Address:Port          Peer Address:Port    Process                                                      
+udp      UNCONN    0          0               192.168.123.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=5))                            
+udp      UNCONN    0          0                    10.0.3.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=6))                            
+udp      UNCONN    0          0               127.0.0.53%lo:53                 0.0.0.0:*        users:(("systemd-resolve",pid=569,fd=13))                    
+udp      UNCONN    0          0              0.0.0.0%virbr0:67                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=3))                            
+udp      UNCONN    0          0              0.0.0.0%lxcbr0:67                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=4))                            
+udp      UNCONN    0          0                   127.0.0.1:161                0.0.0.0:*        users:(("snmpd",pid=1171,fd=6))                              
+udp      UNCONN    0          0                     0.0.0.0:4500               0.0.0.0:*        users:(("charon",pid=1274,fd=13))                            
+udp      UNCONN    0          0                     0.0.0.0:500                0.0.0.0:*        users:(("charon",pid=1274,fd=12))                            
+udp      UNCONN    0          0                     0.0.0.0:517                0.0.0.0:*        users:(("xinetd",pid=1539,fd=6))                            
+udp      UNCONN    0          0                     0.0.0.0:518                0.0.0.0:*        users:(("xinetd",pid=1539,fd=5))                            
+udp      UNCONN    0          0                     0.0.0.0:47695              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=107))                    
+udp      UNCONN    0          0                     0.0.0.0:21119              0.0.0.0:*        users:(("rustdesk",pid=48917,fd=21))                        
+udp      UNCONN    0          0                     0.0.0.0:60152              0.0.0.0:*        users:(("firefox-bin",pid=56883,fd=121))                    
+udp      UNCONN    0          0                     0.0.0.0:45994              0.0.0.0:*        users:(("rustdesk",pid=48917,fd=24))                        
+udp      UNCONN    0          0                     0.0.0.0:50186              0.0.0.0:*        users:(("inspircd",pid=1243,fd=5))                          
+udp      UNCONN    0          0                     0.0.0.0:5353               0.0.0.0:*        users:(("avahi-daemon",pid=822,fd=12))                      
+udp      UNCONN    0          0                     0.0.0.0:48854              0.0.0.0:*        users:(("avahi-daemon",pid=822,fd=14))                      
+udp      UNCONN    0          0                           *:32898                    *:*                                                                    
+udp      UNCONN    0          0                       [::1]:161                   [::]:*        users:(("snmpd",pid=1171,fd=7))                              
+udp      UNCONN    0          0                           *:4500                     *:*        users:(("charon",pid=1274,fd=11))                            
+udp      UNCONN    0          0                           *:500                      *:*        users:(("charon",pid=1274,fd=10))                            
+udp      UNCONN    0          0                        [::]:5353                  [::]:*        users:(("avahi-daemon",pid=822,fd=13))                      
+udp      UNCONN    0          0                        [::]:40476                 [::]:*        users:(("avahi-daemon",pid=822,fd=15))                      
+udp      UNCONN    0          0                           *:1716                     *:*        users:(("kdeconnectd",pid=3287,fd=16))                      
+tcp      LISTEN    0          4096                  0.0.0.0:2120               0.0.0.0:*        users:(("owftpd",pid=843,fd=9))                              
+tcp      LISTEN    0          32                   10.0.3.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1395,fd=7))                            
+tcp      LISTEN    0          4096            127.0.0.53%lo:53                 0.0.0.0:*        users:(("systemd-resolve",pid=569,fd=14))                    
+tcp      LISTEN    0          32              192.168.123.1:53                 0.0.0.0:*        users:(("dnsmasq",pid=1799,fd=6))                            
+tcp      LISTEN    0          128                 127.0.0.1:631                0.0.0.0:*        users:(("cupsd",pid=1167,fd=7))                              
+tcp      LISTEN    0          128                 127.0.0.1:6667               0.0.0.0:*        users:(("inspircd",pid=1243,fd=4))                          
+tcp      LISTEN    0          4096                        *:4304                     *:*        users:(("owserver",pid=844,fd=3),("systemd",pid=1,fd=71))    
+tcp      LISTEN    0          128                     [::1]:631                   [::]:*        users:(("cupsd",pid=1167,fd=6))                              
+tcp      LISTEN    0          2                           *:3389                     *:*        users:(("xrdp",pid=1189,fd=11))                              
+tcp      LISTEN    0          2                       [::1]:3350                  [::]:*        users:(("xrdp-sesman",pid=1175,fd=7))                        
+tcp      LISTEN    0          50                          *:1716                     *:*        users:(("kdeconnectd",pid=3287,fd=17))                      
+tcp      LISTEN    0          100                         *:55132                    *:*        users:(("SoapySDRServer",pid=1172,fd=3))

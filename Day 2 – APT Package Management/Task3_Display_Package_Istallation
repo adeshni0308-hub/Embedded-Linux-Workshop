@@ -1,0 +1,18 @@
+deshni@deshni-virtualbox:~$ apt show tree
+Package: tree
+Version: 2.0.2-1
+Status: install ok installed
+Priority: optional
+Section: utils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Florian Ernst <florian@debian.org>
+Installed-Size: 116 kB
+Depends: libc6 (>= 2.34)
+Homepage: http://mama.indstate.edu/users/ice/tree/
+Download-Size: unknown
+APT-Manual-Installed: no
+APT-Sources: /var/lib/dpkg/status
+Description: displays an indented directory tree, in color
+ Tree is a recursive directory listing command that produces a depth indented
+ listing of files, which is colorized ala dircolors if the LS_COLORS environment
+ variable is set and output is to tty.

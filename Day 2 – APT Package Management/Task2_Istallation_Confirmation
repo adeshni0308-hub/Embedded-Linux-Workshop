@@ -1,0 +1,6 @@
+deshni@deshni-virtualbox:~$ if dpkg -s tree &>/dev/null; then
+    echo "Tree package is already installed."
+else
+    echo "Tree package is not installed."
+fi
+Tree package is already installed.

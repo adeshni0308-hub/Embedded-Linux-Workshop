@@ -1,0 +1,26 @@
+deshni@deshni-virtualbox:~$ dpkg -S /usr/bin/tree
+tree: /usr/bin/tree
+deshni@deshni-virtualbox:~$ ls -l /usr/bin/tree
+-rwxr-xr-x 1 root root 81288 Feb 17  2022 /usr/bin/tree
+deshni@deshni-virtualbox:~$ tree --version
+tree v2.0.2 (c) 1996 - 2022 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+deshni@deshni-virtualbox:~$ sudo apt remove tree
+[sudo] password for deshni:
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  liboath0 oathtool qrencode
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  pass pass-extension-otp tree
+0 upgraded, 0 newly installed, 3 to remove and 24 not upgraded.
+After this operation, 286 kB disk space will be freed.
+Do you want to continue? [Y/n] apt-cache rdepends tree
+Abort.
+deshni@deshni-virtualbox:~$ apt-cache rdepends tree
+tree
+Reverse Depends:
+  gopass
+  pass
+  inxi

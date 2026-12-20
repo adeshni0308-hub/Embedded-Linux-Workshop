@@ -1,0 +1,7 @@
+deshni@deshni-virtualbox:~$ apt policy tree                                                                                                                  
+tree:                                                                                                                                                        
+  Installed: 2.0.2-1                                                                                                                                        
+  Candidate: 2.0.2-1                                                                                                                                        
+  Version table:                                                                                                                                            
+ *** 2.0.2-1 100                                                                                                                                            
+        100 /var/lib/dpkg/status         
